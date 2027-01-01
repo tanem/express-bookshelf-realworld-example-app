@@ -32,5 +32,5 @@ Guidelines for AI agents working on this codebase.
 
 - This is a CommonJS codebase. Don't use `import`/`export` syntax.
 - Bookshelf.js is in maintenance mode. Don't refactor to a different ORM.
-- Express 5, Knex 3, Node 22. Check compatibility before adding dependencies.
+- Express 5, Knex 3, Node 26. Check compatibility before adding dependencies.
 - Prefer built-in Node APIs over third-party packages (e.g. `crypto.randomUUID()` over `uuid`, `node --watch` over `nodemon`).

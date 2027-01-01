@@ -1,16 +1,15 @@
 {
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
-  "extends": [
-    "config:recommended",
-    ":automergeAll",
-    ":disableRateLimiting",
-    ":rebaseStalePrs",
-    ":dependencyDashboard"
-  ],
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>tanem/renovate-config", ":disableRateLimiting"],
   "lockFileMaintenance": {
-    "enabled": true,
-    "minimumReleaseAge": null
+    "automerge": true
   },
-  "minimumReleaseAge": "3 days",
-  "osvVulnerabilityAlerts": true
+  "packageRules": [
+    {
+      "description": "Update .nvmrc and the Dockerfile together. The Docker image is published after the Node release, so .nvmrc would otherwise merge first, and Renovate would not merge the Dockerfile update that follows under the same title.",
+      "matchDatasources": ["docker", "node-version"],
+      "matchPackageNames": ["node"],
+      "minimumGroupSize": 2
+    }
+  ]
 }
