@@ -27,14 +27,6 @@ module.exports = [
     },
   },
   {
-    files: ['**/__tests__/**'],
-    languageOptions: {
-      globals: {
-        any: 'readonly',
-      },
-    },
-  },
-  {
     ignores: ['_coverage/'],
   },
 ];

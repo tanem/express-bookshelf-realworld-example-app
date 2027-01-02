@@ -5,7 +5,7 @@
 
 > An [Express](https://expressjs.com/) and [Bookshelf](http://bookshelfjs.org/) based backend implementation of the [RealWorld API Spec](https://github.com/gothinkster/realworld/tree/master/api).
 
-> **Note:** Bookshelf.js is in maintenance mode (last release ~2020). This repo remains a Bookshelf reference implementation for the [RealWorld](https://github.com/gothinkster/realworld) community. For new projects, consider [Objection.js](https://vincit.github.io/objection.js/) (same Knex foundation, actively maintained), raw [Knex](https://knexjs.org/), or [Prisma](https://www.prisma.io/).
+> **Note:** Bookshelf is no longer actively developed: its [last release](https://github.com/bookshelf/bookshelf/releases/tag/1.2.0) was in June 2020 and the last commit to its `master` branch was in February 2021. This repo remains a Bookshelf reference implementation for the [RealWorld](https://github.com/gothinkster/realworld) community. For new projects, consider [Objection.js](https://vincit.github.io/objection.js/) (same Knex foundation, actively maintained), raw [Knex](https://knexjs.org/), or [Prisma](https://www.prisma.io/).
 
 ## Table of Contents
 

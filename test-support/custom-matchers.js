@@ -1,21 +1,25 @@
 'use strict';
 
-const {addMatchers} = require('add-matchers');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 
-addMatchers.asymmetric({
+expect.extend({
   isISO8601(received) {
-    this.toJSON = () => `isISO8601`;
-    return !isNaN(new Date(received).getTime());
+    return {
+      pass: !isNaN(new Date(received).getTime()),
+      message: () =>
+        `expected ${this.utils.printReceived(received)} ${this.isNot ? 'not ' : ''}to be an ISO 8601 date`,
+    };
   },
-  isValidJWT({username}, received) {
-    this.toJSON = () => `isValidJWT username=${username}`;
+  isValidJWT(received, username) {
     const decoded = jwt.verify(received, config.get('secret'));
-    return (
-      typeof decoded.id === 'number' &&
-      decoded.username === username &&
-      (decoded.exp - decoded.iat) / 60 / 60 / 24 === 7
-    );
+    return {
+      pass:
+        typeof decoded.id === 'number' &&
+        decoded.username === username &&
+        (decoded.exp - decoded.iat) / 60 / 60 / 24 === 7,
+      message: () =>
+        `expected ${this.utils.printReceived(received)} ${this.isNot ? 'not ' : ''}to be a valid JWT for ${this.utils.printExpected(username)}`,
+    };
   },
 });
