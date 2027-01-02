@@ -7,7 +7,7 @@ services:
       - PINO_LEVEL=silent
   postgres:
     volumes:
-      - test_data:/var/lib/postgresql/data
+      - test_data:/var/lib/postgresql
     environment:
       - POSTGRES_DB=realworld_test
 

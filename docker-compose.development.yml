@@ -7,7 +7,7 @@ services:
     ports:
       - ${POSTGRES_PORT:-5433}:5432
     volumes:
-      - development_data:/var/lib/postgresql/data
+      - development_data:/var/lib/postgresql
     environment:
       - POSTGRES_DB=realworld_development
 
