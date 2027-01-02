@@ -19,7 +19,7 @@ services:
   postgres:
     image: postgres:17.12
     environment:
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?copy .env.example to .env first}
       - POSTGRES_USER=${DB_USER}
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d postgres']

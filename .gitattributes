@@ -1,0 +1,2 @@
+# These scripts run inside a Linux container, so they need LF on every platform.
+bin/* text eol=lf

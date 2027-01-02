@@ -36,3 +36,59 @@ jobs:
         with:
           directory: ./_coverage
           fail_ci_if_error: false
+
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf true
+        if: runner.os == 'Windows'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: '.nvmrc'
+      # The Windows runner's own Docker only runs Windows containers, so its
+      # Docker client uses a Linux engine in WSL. Compose sends D:\ paths as /d/.
+      - name: Start Linux Docker in WSL
+        if: runner.os == 'Windows'
+        run: |
+          wsl --install Ubuntu-24.04 --no-launch
+          wsl -d Ubuntu-24.04 -u root bash -e <<'EOF'
+          apt-get update -q
+          apt-get install -qy docker.io
+          systemctl disable --now docker.socket docker.service
+          mkdir -p /d
+          mount --bind /mnt/d /d
+          EOF
+          wsl -d Ubuntu-24.04 -u root dockerd -H tcp://127.0.0.1:2375 > ../dockerd.log 2>&1 &
+          curl -sS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:2375/version
+          echo "DOCKER_HOST=tcp://127.0.0.1:2375" >> "$GITHUB_ENV"
+          echo "COMPOSE_CONVERT_WINDOWS_PATHS=1" >> "$GITHUB_ENV"
+      - run: cp .env.example .env
+      - name: Start the app and register a user
+        run: |
+          npm run docker:start > ../start.log 2>&1 &
+          curl -sS --fail --retry 36 --retry-delay 5 --retry-all-errors http://localhost:3000/api/tags
+          curl -sS --fail-with-body http://localhost:3000/api/users \
+            -H 'Content-Type: application/json' \
+            -d '{"user":{"username":"jake","email":"jake@example.com","password":"jakejake1"}}'
+      # Not "docker compose exec", which passes on Windows even when it fails.
+      - name: Check the container uses this checkout
+        env:
+          MSYS_NO_PATHCONV: 1
+        run: |
+          echo "$GITHUB_RUN_ID" > marker.txt
+          docker compose cp node:/home/node/app/marker.txt - | grep -ao "$GITHUB_RUN_ID"
+      - name: Check the checkout has Windows line endings
+        if: runner.os == 'Windows'
+        run: git ls-files --eol package.json | grep w/crlf
+      - name: Show logs
+        if: failure() || cancelled()
+        run: cat ../*.log
