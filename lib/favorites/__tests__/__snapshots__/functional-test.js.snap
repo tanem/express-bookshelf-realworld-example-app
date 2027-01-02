@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`favorites DELETE /api/articles/:slug/favorite when the user is authenticated and the article is not favorited should return a not found error 1`] = `
 {
