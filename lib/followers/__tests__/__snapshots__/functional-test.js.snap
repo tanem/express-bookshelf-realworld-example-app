@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`followers DELETE /api/profiles/:username/follow when the user is authenticated and the user is not followed should return a not found error 1`] = `
 {
