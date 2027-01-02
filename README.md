@@ -22,8 +22,10 @@ This project was created in order to familiarise myself with some key technologi
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 22
+- [Node.js](https://nodejs.org/) 26
 - [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/install/)
+
+CI starts the app in Linux containers on Ubuntu and on Windows Server 2025 with WSL 2.
 
 ## Getting Started
 
