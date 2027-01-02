@@ -45,7 +45,6 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "add-matchers": "0.6.2",
     "chance": "1.1.13",
     "eslint": "10.17.0",
     "eslint-plugin-jest": "29.18.15",
