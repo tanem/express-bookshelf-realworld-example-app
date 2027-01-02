@@ -36,6 +36,8 @@ Ensure [Docker Compose](https://docs.docker.com/compose/install/) is installed, 
 3.  Copy `.env.example` to `.env` and adjust values as needed.
 4.  Run `npm run docker:start` to start the app.
 
+If you ran this app before it moved to Postgres 19, the database will not start on your old volume. Delete the volume and its data with `docker compose -f docker-compose.yml -f docker-compose.development.yml down -v`, then start again. For the tests, use `docker-compose.test.yml` in place of `docker-compose.development.yml`.
+
 ## Running Tests
 
 Run the full test suite with:
